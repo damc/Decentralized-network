@@ -1,0 +1,48 @@
+# Builds the desktop app's installers from the public code, on GitHub's own computers, so anyone can see
+# what went into a release. Windows installers can only be built on Windows here (on Linux, electron-builder
+# needs Wine). Runs for a tag like desktop-v0.1.0, or by hand. The installers it uploads are then signed
+# with the project's secret key (npm run desktop:sign) by whoever holds it; the key never comes here.
+# GitHub also attests each installer (build provenance), so anyone can check that a file was built here,
+# from this repository's code: `gh attestation verify <file> --repo <owner>/<repository>`.
+name: Desktop app
+
+on:
+  push:
+    tags: ["desktop-v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: --linux AppImage
+          - os: windows-latest
+            target: --win nsis
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      # The desktop app builds on its own: the public repository has only its code.
+      - run: npx tsc -p tsconfig.desktop.json
+      - run: node dist/app/desktop/release/assemble.js
+      - run: npx electron-builder ${{ matrix.target }}
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/desktop-release/*.exe
+            dist/desktop-release/*.AppImage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers-${{ matrix.os }}
+          path: |
+            dist/desktop-release/*.exe
+            dist/desktop-release/*.AppImage

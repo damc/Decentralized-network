@@ -1,0 +1,6 @@
+node_modules
+dist/
+tmp/
+.env
+# Secret keys (such as the one signing the desktop app's updates) never go into the repository
+Keys/

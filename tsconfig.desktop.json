@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/desktop/**/*.ts", "src/desktop/**/*.cts"],
+  "exclude": ["src/desktop/desktop.test.ts", "src/desktop/release/render-icon.ts"]
+}

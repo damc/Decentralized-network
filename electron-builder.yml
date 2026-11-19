@@ -1,0 +1,27 @@
+# Builds the desktop app's installers (npm run desktop:build) from dist/desktop-app, which
+# src/desktop/release/assemble.ts puts together. Unsigned for now (Damian, 2026-11-10), so Windows
+# shows its "unknown publisher" warning; updates are signed separately (npm run desktop:sign).
+appId: app.enjoyable.desktop
+productName: Enjoyable
+directories:
+  app: dist/desktop-app
+  output: dist/desktop-release
+files:
+  - "**/*"
+  # The app needs no packages: without this, electron-builder adds the website server's (Express, Postgres, …).
+  - "!node_modules/**/*"
+# The app's icon, made from desktop/icon.svg by npm run desktop:icon (a draft, 2026-11-17).
+icon: desktop/icon.png
+linux:
+  target: AppImage
+  category: Network
+  artifactName: ${productName}-${version}.${ext}
+win:
+  target: nsis
+  signAndEditExecutable: false
+  artifactName: ${productName}-Setup-${version}.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
+  runAfterFinish: true
+publish: null
