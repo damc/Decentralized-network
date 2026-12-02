@@ -1,6 +1,6 @@
 {
-  "name": "enjoyable-desktop",
-  "productName": "Enjoyable",
+  "name": "conation-desktop",
+  "productName": "Conation",
   "version": "0.1.0",
   "description": "The website in its own window, kept up to date with updates the app checks before installing.",
   "author": "Damian Czapiewski",

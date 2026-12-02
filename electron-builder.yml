@@ -1,8 +1,8 @@
 # Builds the desktop app's installers (npm run desktop:build) from dist/desktop-app, which
 # src/desktop/release/assemble.ts puts together. Unsigned for now (Damian, 2026-11-10), so Windows
 # shows its "unknown publisher" warning; updates are signed separately (npm run desktop:sign).
-appId: app.enjoyable.desktop
-productName: Enjoyable
+appId: app.conation.desktop
+productName: Conation
 directories:
   app: dist/desktop-app
   output: dist/desktop-release

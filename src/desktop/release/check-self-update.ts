@@ -79,11 +79,11 @@ async function build(version: string, updatesUrl: string): Promise<string> {
   await writeFile(join(appDir, "app.json"), JSON.stringify({ siteUrl: null, siteName: "Update check", updates: { url: updatesUrl, publicKey } }));
   const env = { ...process.env, ELECTRON_BUILDER_CACHE: join(root, "tmp/electron-builder-cache"), electron_config_cache: join(root, "tmp/electron-cache") };
   execFileSync("npx", ["electron-builder", "--linux", "AppImage", "--config.directories.output", join(work, version)], { cwd: root, env, stdio: "inherit" });
-  return join(work, version, `Enjoyable-${version}.AppImage`);
+  return join(work, version, `Conation-${version}.AppImage`);
 }
 
 async function publish(version: string, data: Buffer): Promise<void> {
-  const name = `Enjoyable-${version}.AppImage`;
+  const name = `Conation-${version}.AppImage`;
   const manifest = JSON.stringify({ version, files: { linux: { name, size: data.length, sha256: sha256(data) } } });
   await writeFile(join(work, "release", name), data);
   await writeFile(join(work, "release", "latest.json"), manifest);

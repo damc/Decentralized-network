@@ -3,4 +3,4 @@
  * app's notifications only when the running app says the same id (main.ts). It must stay the same as
  * `appId` in electron-builder.yml (desktop.test.ts checks), and the same from one version to the next.
  */
-export const APP_ID = "app.enjoyable.desktop";
+export const APP_ID = "app.conation.desktop";

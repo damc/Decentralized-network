@@ -1,4 +1,4 @@
-# Enjoyable: the desktop app
+# Conation: the desktop app
 
 The desktop app of a project that is still in progress. This first version shows that it's in progress, and keeps itself up to date: every few hours it checks for a new version, tells you when one is ready, and installs it only after asking you, and only if it's signed with the project's key.
 
