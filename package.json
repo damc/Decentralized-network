@@ -1,5 +1,5 @@
 {
-  "name": "enjoyable-website",
+  "name": "conation",
   "description": "The desktop app of a project in progress: it keeps itself up to date with signed releases.",
   "scripts": {
     "desktop": "tsc -p tsconfig.desktop.json && node dist/app/desktop/release/assemble.js && electron_config_cache=\"$PWD/tmp/electron-cache\" electron dist/desktop-app",
