@@ -1,5 +1,8 @@
 {
   "siteUrl": null,
   "siteName": "Conation",
-  "updates": null
+  "updates": {
+    "url": "https://github.com/damc/Decentralized-network/releases/latest/download",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAXamvc9qY80Wx6EZvApAgrnVed2hxPYMs0baTjx4XtYo=\n-----END PUBLIC KEY-----\n"
+  }
 }
