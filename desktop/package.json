@@ -1,7 +1,7 @@
 {
   "name": "conation-desktop",
   "productName": "Conation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The website in its own window, kept up to date with updates the app checks before installing.",
   "author": "Damian Czapiewski",
   "license": "UNLICENSED",

@@ -9,7 +9,7 @@ import { app } from "electron";
 import type { Tray } from "electron";
 import { APP_ID } from "./app-id.js";
 import { readDesktopConfig } from "./config.js";
-import { IN_TRAY } from "./autostart.js";
+import { IN_TRAY } from "./autostart/autostart.js";
 import { keepInTray } from "./tray.js";
 import { AFTER_UPDATE, watchForUpdates } from "./updates/updater.js";
 import { openWindow, type AppWindow } from "./window.js";

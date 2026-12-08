@@ -1,8 +1,9 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { app, dialog, Menu, nativeImage, Notification, Tray, type BaseWindow, type MenuItemConstructorOptions } from "electron";
+import { app, dialog, Menu, nativeImage, Notification, Tray, type BaseWindow } from "electron";
 import { TRAY_ICON, TRAY_ICON_2X } from "./icon-data.js";
-import { autostart } from "./autostart.js";
+import { autostart, defaultApplied, type Autostart } from "./autostart/autostart.js";
+import { startByDefault, startItem } from "./autostart/start-item.js";
 
 /**
  * The app stays in the tray (Damian's file 14), so it can tell its person when enough people have joined:
@@ -16,7 +17,9 @@ export function keepInTray(window: BaseWindow, name: string, quiet: boolean): Tr
     window.show();
     window.focus();
   };
-  tray.setContextMenu(trayMenu(name, show));
+  const start = autostart(name);
+  startByDefault(start, defaultApplied(), showStartError);
+  setTrayMenu(tray, start, name, show);
   tray.on("click", show);
   let quitting = false;
   app.on("before-quit", () => (quitting = true));
@@ -30,25 +33,15 @@ export function keepInTray(window: BaseWindow, name: string, quiet: boolean): Tr
   return tray;
 }
 
-/** Open, start when the computer starts (where the app can), and quit. */
-function trayMenu(name: string, show: () => void): Menu {
-  const start = autostart(name);
-  const startItem: MenuItemConstructorOptions = {
-    label: "Start when the computer starts",
-    type: "checkbox",
-    checked: start.available && start.enabled(),
-    enabled: start.available,
-    click: (item) => {
-      try {
-        start.set(item.checked);
-      } catch (error) {
-        console.error("Starting with the computer couldn't be changed:", error);
-        item.checked = !item.checked;
-        void dialog.showMessageBox({ type: "error", message: "Sorry, that setting couldn’t be changed.", detail: String(error) });
-      }
-    },
-  };
-  return Menu.buildFromTemplate([{ label: `Open ${name}`, click: show }, startItem, { type: "separator" }, { label: "Quit", click: () => app.quit() }]);
+/** Open, start when the computer starts (where the app can), and quit; set again after each change of that setting. */
+function setTrayMenu(tray: Tray, start: Autostart, name: string, show: () => void): void {
+  const item = startItem(start, () => setTrayMenu(tray, start, name, show), showStartError);
+  tray.setContextMenu(Menu.buildFromTemplate([{ label: `Open ${name}`, click: show }, item, { type: "separator" }, { label: "Quit", click: () => app.quit() }]));
+}
+
+function showStartError(error: unknown): void {
+  console.error("Starting with the computer couldn't be changed:", error);
+  void dialog.showMessageBox({ type: "error", message: "Sorry, “Start when the computer starts” couldn’t be changed.", detail: String(error) });
 }
 
 /** The first time the window is closed, says the app is still running, and how to quit. */
