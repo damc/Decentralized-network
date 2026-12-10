@@ -8,22 +8,29 @@ const STYLE = `
 @media (prefers-color-scheme:dark){:root{--bg:#1A1A18;--ink:#E7E3DB;--muted:#A39E94;--rule:#363430}}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif}`;
 
-/** The bar: a back button, and why the app looks like the website. Its script talks to the app through window.desktop (toolbar-preload.cts). */
-export function toolbarPage(siteName: string | null): string {
+/**
+ * The bar: a back button, why the app looks like the website, and (with `learnMore`) a link to the page that
+ * explains why it's an app to keep. Its script talks to the app through window.desktop (toolbar-preload.cts).
+ */
+export function toolbarPage(siteName: string | null, learnMore: boolean): string {
   const name = siteName ?? "the website";
+  // A button, not a link: the page opens below, in the website's part of the window, not in the bar.
+  const link = learnMore ? `<button type="button" id="learn-more" class="link">Learn more</button>` : "";
   return page(`<style>${STYLE}
 body{display:flex;align-items:center;gap:12px;height:${TOOLBAR_HEIGHT}px;padding:0 12px;box-sizing:border-box;border-bottom:1px solid var(--rule);overflow:hidden;user-select:none}
-button{min-height:30px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+button{flex:none;white-space:nowrap;min-height:30px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
-p{margin:0;flex:1;min-width:0;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-p.status{flex:0 1 auto}
+p{margin:0;flex:0 1 auto;min-width:0;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.link{min-height:0;padding:0;border:0;border-radius:0;font-size:13px;text-decoration:underline}
+#about{margin-left:auto}
 .status:empty{display:none}.status{color:var(--ink);font-weight:600}</style>
 <button type="button" id="back" disabled aria-label="Back">← Back</button>
-<p>This app shows the same pages as ${escapeHtml(name)}. Keep it installed: a coming update will let it tell you when enough people have joined.</p>
+<p>This app shows the same pages as ${escapeHtml(name)}. Keep it installed: a coming update will let it tell you when enough people have joined.</p>${link}
 <p class="status" id="status" role="status"></p>
 <button type="button" id="about">About</button>
 <script>
 document.getElementById("about").addEventListener("click", () => window.desktop.about());
+document.getElementById("learn-more")?.addEventListener("click", () => window.desktop.learnMore());
 const back = document.getElementById("back");
 back.addEventListener("click", () => window.desktop.back());
 window.desktop.onState((state) => { back.disabled = !state.canGoBack; });

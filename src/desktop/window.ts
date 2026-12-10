@@ -32,7 +32,14 @@ export function openWindow(config: DesktopConfig, preload: string, show: boolean
   ipcMain.on("desktop:about", (event) => {
     if (event.sender === app.toolbar) void showAbout(app, config, version);
   });
-  void toolbar.webContents.loadURL(toolbarPage(config.siteName));
+  const learnMore = config.siteUrl !== null && config.learnMorePage !== null ? `${config.siteUrl}${config.learnMorePage}` : null;
+  if (learnMore !== null) {
+    // A failed load is shown by the did-fail-load handler (wireNavigation), as for any page.
+    ipcMain.on("desktop:learn-more", (event) => {
+      if (event.sender === app.toolbar) void app.site.loadURL(learnMore).catch(() => {});
+    });
+  }
+  void toolbar.webContents.loadURL(toolbarPage(config.siteName, learnMore !== null));
   void loadSite(app, config);
   return app;
 }

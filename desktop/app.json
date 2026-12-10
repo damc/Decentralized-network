@@ -1,6 +1,7 @@
 {
   "siteUrl": "https://conation.space",
   "siteName": "Conation",
+  "learnMorePage": "/invitation/questions/why-is-the-software-a-desktop-app-that-i-need-to-download-and-not-a-website",
   "updates": {
     "url": "https://github.com/damc/Decentralized-network/releases/latest/download",
     "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAXamvc9qY80Wx6EZvApAgrnVed2hxPYMs0baTjx4XtYo=\n-----END PUBLIC KEY-----\n"
